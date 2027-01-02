@@ -1292,6 +1292,61 @@ html.dark .mm-card.mm-miss .mm-back {
   color: #FED7AA !important;
 }
 
+/* Dark mode #elf-modal (Ask Mas'ala, Report Mistake, Forgot PIN, Recovery, Admin Inbox) */
+html.dark #elf-modal > div {
+  background-color: #14262D !important;
+  color: #E5EEF0 !important;
+  border: 1px solid #2B444D !important;
+}
+html.dark #elf-modal > div :where(h3, h4, b, label, p, span) {
+  color: #E5EEF0;
+}
+html.dark #elf-modal > div button:not(.elf-btn) {
+  color: #CBD5E1 !important;
+}
+html.dark #elf-modal > div button:not(.elf-btn):hover {
+  color: #FFFFFF !important;
+}
+html.dark #elf-modal > div .elf-card {
+  background-color: #102026 !important;
+  color: #E5EEF0 !important;
+  border-color: #2B444D !important;
+  border-inline-start-color: #D4AF37 !important;
+}
+html.dark .elf-in {
+  background-color: #102026 !important;
+  color: #F1F5F9 !important;
+  border-color: #3B5560 !important;
+}
+html.dark .elf-in::placeholder {
+  color: #94A3B8 !important;
+}
+html.dark .elf-in:focus {
+  outline: none;
+  border-color: #10B981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+/* Dark mode remaining custom text/state overrides */
+html.dark .elf-subtab:not(.active) {
+  color: #E5EEF0 !important;
+}
+html.dark #kf-check .opt.yes {
+  background-color: #064E3B !important;
+  border-color: #10B981 !important;
+  color: #A7F3D0 !important;
+}
+html.dark #kf-login .kf-divider,
+html.dark #kf-login .kf-auth-note {
+  color: #94A3B8 !important;
+}
+html.dark #kf-login .kf-tab-btn:not(.active) {
+  color: #CBD5E1 !important;
+}
+html.dark #main-nav button:not([aria-selected="true"]) {
+  color: #CBD5E1 !important;
+}
+
 /* ---------- Reduced Motion & Print ---------- */
 @media (prefers-reduced-motion: reduce) {
   .anim-float, .kf-buddy,
