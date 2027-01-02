@@ -6273,7 +6273,7 @@ async function initFirebaseModules() {
     const overlay = document.getElementById('kf-login');
     const authBtn = document.getElementById('child-auth-btn');
     const profileLink = document.getElementById('profile-account-link');
-    let ready = false, isNew = false;
+    let ready = false, isNew = false, initialAuthChecked = false;
 
     const upload = () => FsMod.setDoc(userRef(childAuth.currentUser.uid), { ...profile })
       .catch(() => showToast('ഇന്റർനെറ്റിൽ സേവ് ചെയ്യാൻ പറ്റിയില്ല'));
@@ -6287,7 +6287,16 @@ async function initFirebaseModules() {
           : (isEn() ? '👤 Login' : '👤 ലോഗിൻ');
       }
       if (profileLink) profileLink.style.display = user ? 'none' : '';
-      if (!user) return;
+      if (!user) {
+        if (!initialAuthChecked) {
+          initialAuthChecked = true;
+          closeModal('modal-profile');
+          setChildLoginTab('email');
+          if (overlay) overlay.style.display = 'flex';
+        }
+        return;
+      }
+      initialAuthChecked = true;
       try {
         const snap = await FsMod.getDoc(userRef(user.uid));
         const cloud = snap.exists() ? snap.data() : null;
@@ -6454,6 +6463,9 @@ async function initFirebaseModules() {
   } catch (e) {
     console.warn('Firebase modules failed to initialize:', e.message);
     document.getElementById('firebase-setup-note')?.classList.remove('hidden');
+    if (!profile.onboarded || !profile.ageConfirmed) {
+      openProfileModal({ requireAge: !profile.ageConfirmed });
+    }
   }
 }
 
@@ -6463,9 +6475,6 @@ async function initFirebaseModules() {
 window.addEventListener('DOMContentLoaded', async () => {
   initTheme();
   applyProfileUI();
-  if (!profile.onboarded || !profile.ageConfirmed) {
-    openProfileModal({ requireAge: !profile.ageConfirmed });
-  }
   initSelectionReport();
   await openVideoDB().catch(() => {});
   await idbLoadAll().catch(() => {});
